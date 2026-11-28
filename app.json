@@ -24,7 +24,9 @@
     "plugins": [
       "expo-router",
       "expo-splash-screen",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-audio",
+      "expo-video"
     ],
     "extra": {
       "router": {
