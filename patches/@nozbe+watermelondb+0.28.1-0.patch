@@ -1,0 +1,42 @@
+diff --git a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
+index xxxxxxx..yyyyyyy 100644
+--- a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
++++ b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
+@@ -60,7 +60,7 @@ public class WMDatabaseDriver implements DatabaseDriver {
+
+     @Override
+     public void initialize(ReactApplicationContext reactContext) {
+-        if (BuildConfig.DEBUG) {
++        if (false) { // BuildConfig.DEBUG not available in new arch
+             Log.d("WatermelonDB", "Initializing WMDatabaseDriver");
+         }
+         this.reactContext = reactContext;
+diff --git a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
+index xxxxxxx..yyyyyyy 100644
+--- a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
++++ b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
+@@ -254,11 +254,11 @@ public class WMDatabaseBridge extends ReactContextBaseJavaModule {
+
+         try {
+-            if (BuildConfig.DEBUG) {
++            if (false) { // BuildConfig.DEBUG not available in new arch
+                 Log.d("WatermelonDB", "Opening database: " + name);
+             }
+             SQLiteDatabase db = new SQLiteDatabase(reactContext, name, callback);
+-            if (BuildConfig.DEBUG) {
++            if (false) { // BuildConfig.DEBUG not available in new arch
+                 Log.d("WatermelonDB", "Database opened: " + name);
+             }
+             return db;
+@@ -273,7 +273,7 @@ public class WMDatabaseBridge extends ReactContextBaseJavaModule {
+         }
+
+         @Override
+-        public void onCatalystInstanceDestroy() {
++        public void onCatalystInstanceDestroy() { // deprecated but required
+             super.onCatalystInstanceDestroy();
+-            if (BuildConfig.DEBUG) {
++            if (false) { // BuildConfig.DEBUG not available in new arch
+                 Log.d("WatermelonDB", "Catalyst instance destroyed");
+             }
+         }
