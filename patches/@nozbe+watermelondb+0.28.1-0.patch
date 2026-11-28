@@ -2,41 +2,34 @@ diff --git a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDrive
 index xxxxxxx..yyyyyyy 100644
 --- a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
 +++ b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
-@@ -60,7 +60,7 @@ public class WMDatabaseDriver implements DatabaseDriver {
-
-     @Override
-     public void initialize(ReactApplicationContext reactContext) {
+@@ -60,7 +60,7 @@ public class WMDatabaseDriver {
+                 WMDatabase.buildDatabase(dbName, context,
+                         SQLiteDatabase.CREATE_IF_NECESSARY |
+                                 SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING);
 -        if (BuildConfig.DEBUG) {
 +        if (false) { // BuildConfig.DEBUG not available in new arch
-             Log.d("WatermelonDB", "Initializing WMDatabaseDriver");
-         }
-         this.reactContext = reactContext;
+             this.log = Logger.getLogger("DB_Driver");
+         } else {
+             this.log = null;
 diff --git a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
 index xxxxxxx..yyyyyyy 100644
 --- a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
 +++ b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
-@@ -254,11 +254,11 @@ public class WMDatabaseBridge extends ReactContextBaseJavaModule {
-
-         try {
--            if (BuildConfig.DEBUG) {
-+            if (false) { // BuildConfig.DEBUG not available in new arch
-                 Log.d("WatermelonDB", "Opening database: " + name);
-             }
-             SQLiteDatabase db = new SQLiteDatabase(reactContext, name, callback);
--            if (BuildConfig.DEBUG) {
-+            if (false) { // BuildConfig.DEBUG not available in new arch
-                 Log.d("WatermelonDB", "Database opened: " + name);
-             }
-             return db;
+@@ -254,7 +254,7 @@ public class WMDatabaseBridge extends ReactContextBaseJavaModule {
+                 Method method = clazz.getDeclaredMethod("onCatalystInstanceDestroy");
+                 method.invoke(null);
+             } catch (Exception e) {
+-                if (BuildConfig.DEBUG) {
++                if (false) { // BuildConfig.DEBUG not available in new arch
+                     Logger logger = Logger.getLogger("DB_Bridge");
+                     logger.info("Could not find JSI onCatalystInstanceDestroy");
+                 }
 @@ -273,7 +273,7 @@ public class WMDatabaseBridge extends ReactContextBaseJavaModule {
-         }
-
-         @Override
--        public void onCatalystInstanceDestroy() {
-+        public void onCatalystInstanceDestroy() { // deprecated but required
-             super.onCatalystInstanceDestroy();
--            if (BuildConfig.DEBUG) {
-+            if (false) { // BuildConfig.DEBUG not available in new arch
-                 Log.d("WatermelonDB", "Catalyst instance destroyed");
-             }
-         }
+                 Method method = clazz.getDeclaredMethod("onCatalystInstanceDestroy");
+                 method.invoke(null);
+             } catch (Exception e) {
+-                if (BuildConfig.DEBUG) {
++                if (false) { // BuildConfig.DEBUG not available in new arch
+                     Logger logger = Logger.getLogger("DB_Bridge");
+                     logger.info("Could not find JSI onCatalystInstanceDestroy");
+                 }
