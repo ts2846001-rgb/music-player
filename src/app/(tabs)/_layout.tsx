@@ -11,6 +11,7 @@ export default function TabLayout() {
       <Tabs.Screen name="library" options={{ title: 'Biblioteca', tabBarIcon: ({ focused }) => <View style={styles.tabIcon}><Icon name={focused ? 'music' : 'music-outline'} size={24} color={focused ? '#1DB954' : '#999'} /></View> }} />
       <Tabs.Screen name="playlists" options={{ title: 'Playlists', tabBarIcon: ({ focused }) => <View style={styles.tabIcon}><Icon name={focused ? 'playlist-music' : 'playlist-music-outline'} size={24} color={focused ? '#1DB954' : '#999'} /></View> }} />
       <Tabs.Screen name="search" options={{ title: 'Buscar', tabBarIcon: ({ focused }) => <View style={styles.tabIcon}><Icon name={focused ? 'magnify' : 'magnify-outline'} size={24} color={focused ? '#1DB954' : '#999'} /></View> }} />
+      <Tabs.Screen name="import" options={{ title: 'Importar', tabBarIcon: ({ focused }) => <View style={styles.tabIcon}><Icon name={focused ? 'download' : 'download-outline'} size={24} color={focused ? '#1DB954' : '#999'} /></View> }} />
       <Tabs.Screen name="settings" options={{ title: 'Ajustes', tabBarIcon: ({ focused }) => <View style={styles.tabIcon}><Icon name={focused ? 'cog' : 'cog-outline'} size={24} color={focused ? '#1DB954' : '#999'} /></View> }} />
     </Tabs>
   );
