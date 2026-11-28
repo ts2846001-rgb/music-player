@@ -1,16 +1,7 @@
---- a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
-+++ b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
-@@ -60,7 +60,7 @@ public class WMDatabaseDriver {
-                 WMDatabase.buildDatabase(dbName, context,
-                         SQLiteDatabase.CREATE_IF_NECESSARY |
-                                 SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING);
--        if (BuildConfig.DEBUG) {
-+        if (false) { // BuildConfig.DEBUG not available in new arch
-             this.log = Logger.getLogger("DB_Driver");
-         } else {
-             this.log = null;
---- a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
-+++ b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
+diff --git a/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java b/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
+index 4f13512..033aef8 100644
+--- a/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
++++ b/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
 @@ -254,7 +254,7 @@ public class WMDatabaseBridge extends ReactContextBaseJavaModule {
                  Method method = clazz.getDeclaredMethod("onCatalystInstanceDestroy");
                  method.invoke(null);
@@ -29,3 +20,16 @@
                      Logger logger = Logger.getLogger("DB_Bridge");
                      logger.info("Could not find JSI onCatalystInstanceDestroy");
                  }
+diff --git a/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java b/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
+index 1534830..6e91a7d 100644
+--- a/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
++++ b/node_modules/@nozbe/watermelondb/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
+@@ -60,7 +60,7 @@ public class WMDatabaseDriver {
+                 WMDatabase.buildDatabase(dbName, context,
+                         SQLiteDatabase.CREATE_IF_NECESSARY |
+                                 SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING);
+-        if (BuildConfig.DEBUG) {
++        if (false) { // BuildConfig.DEBUG not available in new arch
+             this.log = Logger.getLogger("DB_Driver");
+         } else {
+             this.log = null;
