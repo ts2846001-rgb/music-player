@@ -1,5 +1,3 @@
-diff --git a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
-index xxxxxxx..yyyyyyy 100644
 --- a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
 +++ b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseDriver.java
 @@ -60,7 +60,7 @@ public class WMDatabaseDriver {
@@ -11,8 +9,6 @@ index xxxxxxx..yyyyyyy 100644
              this.log = Logger.getLogger("DB_Driver");
          } else {
              this.log = null;
-diff --git a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
-index xxxxxxx..yyyyyyy 100644
 --- a/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
 +++ b/native/android/src/main/java/com/nozbe/watermelondb/WMDatabaseBridge.java
 @@ -254,7 +254,7 @@ public class WMDatabaseBridge extends ReactContextBaseJavaModule {
